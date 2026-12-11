@@ -1279,6 +1279,13 @@ namespace Jellyfin.LiveTv
                 dto.ChannelNumber = channel.Number;
                 dto.ChannelType = channel.ChannelType;
 
+                var activeStreamCount = _mediaSourceManager.GetLiveStreams(channel.Id).Sum(i => i.ConsumerCount);
+
+                if (activeStreamCount > 0)
+                {
+                    dto.ActiveStreamCount = activeStreamCount;
+                }
+
                 currentChannelsDict[dto.Id] = dto;
 
                 if (addCurrentProgram)
